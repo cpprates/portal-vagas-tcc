@@ -4,7 +4,6 @@ import com.unisinos.portal_vagas.domain.data.mapper.professor.ProfessorMapper;
 import com.unisinos.portal_vagas.domain.data.model.professor.*;
 import com.unisinos.portal_vagas.domain.exception.DataNotFoundException;
 import com.unisinos.portal_vagas.domain.repositories.professor.ProfessorRepository;
-import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Service;
 
 import java.util.List;
@@ -16,18 +15,17 @@ public class ProfessorService {
 
     private ProfessorRepository professorRepository;
     private ProfessorMapper professorMapper;
-    private PasswordEncoder passwordEncoder;
+//    private PasswordEncoder passwordEncoder;
 
-    public ProfessorService(ProfessorRepository professorRepository, ProfessorMapper professorMapper, PasswordEncoder passwordEncoder) {
+    public ProfessorService(ProfessorRepository professorRepository, ProfessorMapper professorMapper) {
         this.professorRepository = professorRepository;
         this.professorMapper = professorMapper;
-        this.passwordEncoder = passwordEncoder;
     }
 
     public ProfessorResponse criarProfessor(ProfessorRequest professorRequest) {
         Professor professor = professorMapper.convertToProfessor(professorRequest);
         professor.setRole(professor.isCoordenador() ? "ADMIN" : "PROFESSOR");
-        professor.setSenha(passwordEncoder.encode(professor.getSenha()));
+        professor.setSenha(professor.getSenha());
         return professorMapper.convertToProfessorResponse(professorRepository.criarPerfil(professor));
     }
 
@@ -51,5 +49,9 @@ public class ProfessorService {
 
     public void deletarProfessor(String id) {
         professorRepository.deletar(id);
+    }
+
+    public List<ProfessorResponse> listarTudo(){
+        return professorRepository.findAll().stream().map(professorMapper::convertToProfessorResponse).toList();
     }
 }

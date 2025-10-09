@@ -6,7 +6,6 @@ import com.unisinos.portal_vagas.domain.data.model.vaga.Vaga;
 import com.unisinos.portal_vagas.domain.exception.ConflictException;
 import com.unisinos.portal_vagas.domain.exception.DataNotFoundException;
 import com.unisinos.portal_vagas.domain.repositories.estudante.EstudanteRepository;
-import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Service;
 
 import java.util.List;
@@ -19,23 +18,21 @@ public class EstudanteService {
     private EstudanteRepository estudanteRepository;
     private EstudanteMapper estudanteMapper;
     private VagaService vagaService;
-    private PasswordEncoder passwordEncoder;
+//    private PasswordEncoder passwordEncoder;
 
     public EstudanteService(
             EstudanteRepository estudanteRepository,
             EstudanteMapper estudanteMapper,
-            VagaService vagaService,
-            PasswordEncoder passwordEncoder) {
+            VagaService vagaService) {
         this.estudanteRepository = estudanteRepository;
         this.estudanteMapper = estudanteMapper;
         this.vagaService = vagaService;
-        this.passwordEncoder = passwordEncoder;
     }
 
     public EstudanteResponse criarEstudante(EstudanteRequest estudanteRequest) {
         Estudante estudante = estudanteMapper.convertToEstudante(estudanteRequest);
         estudante.setRole("ESTUDANTE");
-        estudante.setSenha(passwordEncoder.encode(estudante.getSenha()));
+        estudante.setSenha(estudante.getSenha());
         return estudanteMapper.convertToEstudanteResponse(estudanteRepository.criar(estudante));
     }
 

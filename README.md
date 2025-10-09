@@ -90,3 +90,7 @@ cd portal-vagas
 - Autorização baseada em papéis (roles)  
 - Paginação, ordenação e filtros avançados
 
+
+## Config do Mongo application.properties
+
+```spring.data.mongodb.uri=mongodb://localhost:27018/portalvagas```

@@ -20,4 +20,6 @@ public interface ProfessorRepository {
     Professor atualizar(String id, Professor professor);
 
     void deletar(String id);
+
+    List<Professor> findAll();
 }
